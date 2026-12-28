@@ -1,0 +1,5 @@
+// Uderzenie i szum intra, 5 s -> snd.wav w biezacym folderze
+const fs=require('fs'),R=48000,N=R*5,o=Buffer.alloc(44+N*4);o.write('RIFF',0);o.writeUInt32LE(36+N*4,4);o.write('WAVEfmt ',8);o.writeUInt32LE(16,16);o.writeUInt16LE(1,20);o.writeUInt16LE(2,22);o.writeUInt32LE(R,24);o.writeUInt32LE(R*4,28);o.writeUInt16LE(4,32);o.writeUInt16LE(16,34);o.write('data',36);o.writeUInt32LE(N*4,40);
+let ph=0,l=[0,0],b=[0,0];for(let i=0;i<N;i++){const t=i/R;let sub=0;if(t>=1){const u=t-1;ph+=2*Math.PI*(34+55*Math.exp(-u*9))/R;sub=Math.sin(ph)*Math.exp(-u*1.9)*.75}
+for(let c=0;c<2;c++){const n=Math.random()*2-1;let e=0,fc=400;if(t<1){e=(t**2.2)*.5;fc=200+3500*t*t}else if(t<2.2){e=.45*Math.exp(-(t-1)*5);fc=5000*Math.exp(-(t-1)*4)+150}else if(t>3){const u=(t-3)/1.95;e=Math.min(1,u)**2.4*.6;fc=200+6000*u*u}
+const k=1-Math.exp(-2*Math.PI*fc/R);l[c]+=k*(n-l[c]);b[c]+=k*(l[c]-b[c]);let v=Math.tanh((b[c]*e*2.6+sub)*1.1)*.8;if(t>4.985)v*=(5-t)/.015;o.writeInt16LE(Math.round(v*32000),44+i*4+c*2)}}fs.writeFileSync('snd.wav',o)

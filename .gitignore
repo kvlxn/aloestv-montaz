@@ -1,0 +1,14 @@
+# prywatne ustawienia i wszystko, co jest nagraniem albo z niego powstaje
+ustawienia.json
+robocze/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.jpg
+*.png
+*.rgb
+*.srt
+*.ttf
+*.otio
